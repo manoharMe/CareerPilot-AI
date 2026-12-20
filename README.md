@@ -29,5 +29,5 @@ Currently under development.
 
 ## Contributors
 
-- Meesala Manohar - [@manoharMe](https://github.com)
-- Sri ram kumar Routhu - [@sriramkumarrouthu](https://github.com)
+- Meesala Manohar - [@manoharMe](https://github.com/manoharMe/)
+- Sri ram kumar Routhu - [@sriramkumarrouthu](https://github.com/sriramkumarrouthu)
