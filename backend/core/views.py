@@ -9,5 +9,7 @@ from rest_framework.response import Response
 def health_check(request):
     return Response({
         "message": "Welcome to CareerPilot AI",
-        "status": "success"
+        "status": "success",
+        "version": "1.0.0",
+        "developers": 2
     })
