@@ -1,3 +1,5 @@
+import BackendStatus from "../components/BackendStatus";
+
 function Dashboard() {
     return (
         <div className="max-w-6xl mx-auto p-8">
@@ -10,6 +12,8 @@ function Dashboard() {
                 Preview your career preparation tools.
             </p>
 
+            <BackendStatus />
+            
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                 <div className="bg-white p-6 rounded-xl shadow">
