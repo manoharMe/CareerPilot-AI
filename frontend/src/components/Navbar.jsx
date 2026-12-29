@@ -14,6 +14,8 @@ function Navbar() {
 
                 <Link to="/dashboard">Dashboard</Link>
 
+                <Link to="/about">About</Link>
+
                 <Link
                     to="/login"
                     className="bg-indigo-600 px-5 py-2 rounded-lg hover:bg-indigo-700"
