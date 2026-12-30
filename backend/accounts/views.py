@@ -54,7 +54,24 @@ def google_login(request):
             status=status.HTTP_503_SERVICE_UNAVAILABLE
         )
 
-    except (ValueError, google_exceptions.GoogleAuthError):
+    except (ValueError, google_exceptions.GoogleAuthError) as error:
+
+        reason = str(error).lower()
+
+        if "audience" in reason:
+            print("Google verification failed: Client ID mismatch")
+
+        elif "too early" in reason or "future" in reason:
+            print("Google verification failed: System clock mismatch")
+
+        elif "expired" in reason:
+            print("Google verification failed: Token expired")
+
+        elif "issuer" in reason:
+            print("Google verification failed: Invalid issuer")
+
+        else:
+            print("Google verification failed:", type(error).__name__)
 
         return Response(
             {"error": "Invalid Google ID token"},

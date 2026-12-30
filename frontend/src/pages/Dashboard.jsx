@@ -1,6 +1,8 @@
 import BackendStatus from "../components/BackendStatus";
+import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
+    const { user } = useAuth();
     return (
         <div className="max-w-6xl mx-auto p-8">
 
@@ -11,6 +13,22 @@ function Dashboard() {
             <p className="text-gray-500 mb-8">
                 Preview your career preparation tools.
             </p>
+            
+            {user && (
+
+                <div className="bg-indigo-50 rounded-xl p-5 mb-6">
+
+                    <h2 className="text-xl font-bold">
+                        Welcome, {user.first_name || user.email}!
+                    </h2>
+
+                    <p className="text-gray-600 mt-2">
+                        {user.email}
+                    </p>
+
+                </div>
+
+            )}
 
             <BackendStatus />
             
