@@ -1,6 +1,7 @@
 import BackendStatus from "../components/BackendStatus";
 import JobStats from "../components/JobStats";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router";
 
 function Dashboard() {
     const { user } = useAuth();
@@ -62,6 +63,11 @@ function Dashboard() {
                     <p className="text-gray-500">
                         Manage and track your job applications.
                     </p>
+                    <Link
+                        to="/jobs"
+                        className="inline-block mt-4 bg-indigo-600 text-white px-4 py-2 rounded-lg">
+                        Open Job Tracker
+                    </Link>
                 </div>
 
             </div>

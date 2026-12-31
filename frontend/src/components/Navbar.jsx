@@ -57,6 +57,10 @@ function Navbar() {
                                 Profile
                             </Link>
 
+                            <Link to="/jobs">
+                                Job Tracker
+                            </Link>
+
                             <span>
                                 Hi, {user.first_name || user.email}
                             </span>

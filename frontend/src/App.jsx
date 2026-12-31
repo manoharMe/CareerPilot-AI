@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import About from "./pages/About";
 import Profile from "./pages/Profile";
+import JobTracker from "./pages/JobTracker";
 
 function App() {
 
@@ -50,6 +51,15 @@ function App() {
                 <Route
                     path="/about"
                     element={<About />}
+                />
+
+                <Route
+                    path="/jobs"
+                    element={
+                        <ProtectedRoute>
+                            <JobTracker />
+                        </ProtectedRoute>
+                    }
                 />
 
                 <Route
