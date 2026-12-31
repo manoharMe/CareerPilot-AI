@@ -1,6 +1,10 @@
 from django.shortcuts import render
 
 # Create your views here.
+from django.db.models import Count, Q
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
 from rest_framework import viewsets, filters
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import ValidationError
@@ -73,3 +77,38 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
         serializer.save(
             user=self.request.user
         )
+        
+    @action(detail=False, methods=['get'])
+    def stats(self, request):
+
+        statistics = self.get_queryset().aggregate(
+
+            total=Count('id'),
+
+            saved=Count(
+                'id', filter=Q(status='saved')
+            ),
+
+            applied=Count(
+                'id', filter=Q(status='applied')
+            ),
+
+            interview=Count(
+                'id', filter=Q(status='interview')
+            ),
+
+            offer=Count(
+                'id', filter=Q(status='offer')
+            ),
+
+            rejected=Count(
+                'id', filter=Q(status='rejected')
+            ),
+
+            withdrawn=Count(
+                'id', filter=Q(status='withdrawn')
+            )
+
+        )
+
+        return Response(statistics)

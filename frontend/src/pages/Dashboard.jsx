@@ -1,4 +1,5 @@
 import BackendStatus from "../components/BackendStatus";
+import JobStats from "../components/JobStats";
 import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
@@ -31,6 +32,8 @@ function Dashboard() {
             )}
 
             <BackendStatus />
+
+            <JobStats />
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
